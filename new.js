@@ -71,24 +71,6 @@ app.delete('/api/users/:id',(req, res) => {
 });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 app.listen( 6000,() =>{
     console.log('Server running on the port 6000');
 
