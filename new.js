@@ -22,7 +22,7 @@ app.use(express.json());   //express.json() it convert JSON data into a javaScri
 
   app.get('/api/users/:id',(req, res) => {
     const user =users.find(u => u.id === parseInt(req.params.id))
-    if (user) return res.status(404).json ({message : 'user not found '});
+    if (!user) return res.status(404).json ({message : 'user not found '});
     res.json(user);
   });
 
@@ -39,6 +39,21 @@ app.post('/api/users', (req,res) =>{
     };
     users .push(newUser);
     res.status(201).json(newUser);
+
+});
+
+
+
+//# PUT =>  update  a user completly
+
+app.put('/api/users/:id', (req, res) => {
+ const user =users.find(u=> u.id === parseInt(req.params.id) );
+ if(!user) return res.status(404).json({message : 'user not found '});
+user.name =req.body.name;
+user.age= req.body.age;
+user.email=req.body.email;
+
+res.json(user);
 
 });
 
