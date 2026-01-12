@@ -1,0 +1,49 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+
+// middleware =>It allows the server to read JSON data sent from the client.
+
+app.use(express.json());   //express.json() it convert JSON data into a javaScript object
+ let users=[
+    {id: 1, name: 'nikhil', age:23, email: 'nik343@express.com'},
+    {id: 2, name: 'rahul', age:23, email: 'rahul343@express.com'},
+ ];
+
+ // Get all user  => Retrieve all users (Get the list of all users from the server)
+ 
+ app.get('/api/users', (req, res)  =>{
+    res.json(users);  // send data in Json format
+ 
+ });
+
+
+  //# GET 
+
+  app.get('/api/users/:id',(req, res) => {
+    const user =users.find(u => u.id === parseInt(req.params.id))
+    if (user) return res.status(404).json ({message : 'user not found '});
+    res.json(user);
+  });
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+app.listen( 6000,() =>{
+    console.log('Server running on the port 6000');
+
+});
+
