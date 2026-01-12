@@ -58,6 +58,18 @@ res.json(user);
 });
 
 
+//# DELETE =>  remove a user
+
+app.delete('/api/users/:id',(req, res) => {
+    const userIndex = users.findIndex(u => u.id === parseInt(req.params.id));
+    if (userIndex === -1)return res.status(404).json({message : 'user not found'});
+
+    const deletedUser = users.splice(userIndex,1);
+    res.json(deletedUser[0]);
+
+
+});
+
 
 
 
