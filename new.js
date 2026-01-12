@@ -27,7 +27,27 @@ app.use(express.json());   //express.json() it convert JSON data into a javaScri
   });
 
 
-  
+
+  //# POST => create a new user 
+
+app.post('/api/users', (req,res) =>{
+    const newUser ={
+        id: users.length + 1,
+        name:req.body.name,
+        age:req.body.age,
+        email:req.body.email
+    };
+    users .push(newUser);
+    res.status(201).json(newUser);
+
+});
+
+
+
+
+
+
+
 
 
 
